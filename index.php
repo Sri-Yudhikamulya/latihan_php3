@@ -1,3 +1,8 @@
+<?php
+//menyertakan code dari file koneksi
+include "koneksi.php";
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -93,66 +98,29 @@
           <div class="container">
             <h1 class="fw-bold display-4 pb-3">article</h1>
             <div class="row row-cols-1 row-cols-md-3 g-4 justify-content-center">
+              <?php
+              $sql = "SELECT * FROM article ORDER BY tanggal DESC";
+              $hasil = $conn->query($sql); 
+
+              while($row = $hasil->fetch_assoc()){ 
+              ?>
+              <!-- col begin -->
               <div class="col">
                 <div class="card h-100">
-                  <img src="img/Blue Dusk.gif" class="card-img-top" alt="...">
+                  <img src="img/<?= $row['gambar']?>" class="card-img-top" alt="...">
                   <div class="card-body">
-                    <h5 class="card-title">Blue Dusk</h5>
-                    <p class="card-text">Sebuah karya digital berupa pixel art dari minimoss</p>
+                    <h5 class="card-title"><?= $row['judul']?></h5>
+                    <p class="card-text"><?= $row['isi']?></p>
                   </div>
                   <div class="card-footer">
-                    <small class="text-body-secondary">Last updated 3 mins ago</small>
+                    <small class="text-body-secondary"><?= $row['tanggal']?></small>
                   </div>
                 </div>
               </div>
-              <div class="col">
-                <div class="card h-100">
-                  <img src="img/Dusty Lilac.gif" class="card-img-top" alt="...">
-                  <div class="card-body">
-                    <h5 class="card-title">Dusty Lilac</h5>
-                    <p class="card-text">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Placeat animi, omnis aperiam, eos rem nesciunt quam fugit sequi beatae perspiciatis temporibus alias vel qui, repudiandae illum praesentium asperiores tempora nemo.</p>
-                  </div>
-                  <div class="card-footer">
-                    <small class="text-body-secondary">Last updated 3 mins ago</small>
-                  </div>
-                </div>
-              </div>
-              <div class="col">
-                <div class="card h-100">
-                  <img src="img/Botanist's Window.gif" class="card-img-top" alt="...">
-                  <div class="card-body">
-                    <h5 class="card-title">Botanist's Window</h5>
-                    <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This card has even longer content than the first to show that equal height action.</p>
-                  </div>
-                  <div class="card-footer">
-                    <small class="text-body-secondary">Last updated 3 mins ago</small>
-                  </div>
-                </div>
-              </div>
-              <div class="col">
-                <div class="card h-100">
-                  <img src="img/Spill.gif" class="card-img-top" alt="...">
-                  <div class="card-body">
-                    <h5 class="card-title">Spill</h5>
-                    <p class="card-text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Rerum quas a doloremque et illo distinctio, sequi consectetur consequuntur officia explicabo quo aliquid possimus!</p>
-                  </div>
-                  <div class="card-footer">
-                    <small class="text-body-secondary">Last updated 3 mins ago</small>
-                  </div>
-                </div>
-              </div>
-              <div class="col">
-                <div class="card h-100">
-                  <img src="img/Forever.gif" class="card-img-top" alt="...">
-                  <div class="card-body">
-                    <h5 class="card-title">Forever</h5>
-                    <p class="card-text">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Nostrum dolorum id ipsam sint in ipsum?</p>
-                  </div>
-                  <div class="card-footer">
-                    <small class="text-body-secondary">Last updated 3 mins ago</small>
-                  </div>
-                </div>
-              </div>
+              <!-- col end -->
+              <?php
+              }
+              ?>
             </div>
           </div>
         </section>
